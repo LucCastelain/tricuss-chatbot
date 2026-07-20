@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1784563918654" clover="3.2.0">
-  <project timestamp="1784563918654" name="All files">
-    <metrics statements="209" coveredstatements="182" conditionals="31" coveredconditionals="22" methods="45" coveredmethods="30" elements="285" coveredelements="234" complexity="0" loc="209" ncloc="209" packages="10" files="20" classes="20"/>
+<coverage generated="1784568780666" clover="3.2.0">
+  <project timestamp="1784568780666" name="All files">
+    <metrics statements="210" coveredstatements="183" conditionals="31" coveredconditionals="22" methods="45" coveredmethods="30" elements="286" coveredelements="235" complexity="0" loc="210" ncloc="210" packages="10" files="20" classes="20"/>
     <package name="prisma.client.generated.prisma">
       <metrics statements="10" coveredstatements="9" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       <file name="client.ts" path="C:\Users\lcae\Documents\Projets\dev\perso\tricuss-chatbot\backend\apps\server\prisma\client\generated\prisma\client.ts">
@@ -185,7 +185,7 @@
       </file>
     </package>
     <package name="src.services">
-      <metrics statements="59" coveredstatements="42" conditionals="27" coveredconditionals="18" methods="16" coveredmethods="10"/>
+      <metrics statements="60" coveredstatements="43" conditionals="27" coveredconditionals="18" methods="16" coveredmethods="10"/>
       <file name="chat.service.ts" path="C:\Users\lcae\Documents\Projets\dev\perso\tricuss-chatbot\backend\apps\server\src\services\chat.service.ts">
         <metrics statements="12" coveredstatements="12" conditionals="8" coveredconditionals="8" methods="5" coveredmethods="5"/>
         <line num="1" count="3" type="stmt"/>
@@ -202,7 +202,7 @@
         <line num="69" count="1" type="stmt"/>
       </file>
       <file name="message.service.ts" path="C:\Users\lcae\Documents\Projets\dev\perso\tricuss-chatbot\backend\apps\server\src\services\message.service.ts">
-        <metrics statements="20" coveredstatements="19" conditionals="14" coveredconditionals="10" methods="5" coveredmethods="4"/>
+        <metrics statements="21" coveredstatements="20" conditionals="14" coveredconditionals="10" methods="5" coveredmethods="4"/>
         <line num="1" count="3" type="stmt"/>
         <line num="3" count="3" type="stmt"/>
         <line num="6" count="3" type="stmt"/>
@@ -213,16 +213,17 @@
         <line num="17" count="2" type="stmt"/>
         <line num="41" count="2" type="stmt"/>
         <line num="58" count="3" type="stmt"/>
-        <line num="67" count="3" type="stmt"/>
-        <line num="77" count="3" type="stmt"/>
-        <line num="83" count="3" type="stmt"/>
-        <line num="85" count="0" type="stmt"/>
-        <line num="93" count="3" type="stmt"/>
-        <line num="94" count="3" type="stmt"/>
-        <line num="96" count="1" type="stmt"/>
-        <line num="123" count="1" type="stmt"/>
-        <line num="126" count="2" type="stmt"/>
-        <line num="152" count="2" type="stmt"/>
+        <line num="65" count="3" type="stmt"/>
+        <line num="74" count="3" type="stmt"/>
+        <line num="84" count="3" type="stmt"/>
+        <line num="90" count="3" type="stmt"/>
+        <line num="92" count="0" type="stmt"/>
+        <line num="100" count="3" type="stmt"/>
+        <line num="101" count="3" type="stmt"/>
+        <line num="103" count="1" type="stmt"/>
+        <line num="130" count="1" type="stmt"/>
+        <line num="133" count="2" type="stmt"/>
+        <line num="159" count="2" type="stmt"/>
       </file>
       <file name="nvidia.service.ts" path="C:\Users\lcae\Documents\Projets\dev\perso\tricuss-chatbot\backend\apps\server\src\services\nvidia.service.ts">
         <metrics statements="18" coveredstatements="6" conditionals="3" coveredconditionals="0" methods="3" coveredmethods="1"/>

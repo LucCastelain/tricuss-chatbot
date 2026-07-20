@@ -76,6 +76,7 @@ describe("ChatController (e2e)", () => {
   describe("createChat", () => {
     it("POST /server/chats - creates a chat and triggers the first message", async () => {
       ctx.prisma.chat.create.mockResolvedValue(chat);
+      ctx.prisma.chat.findUniqueOrThrow.mockResolvedValue(chat);
       ctx.prisma.message.create.mockResolvedValueOnce({ id: 10 }).mockResolvedValueOnce({ id: 11 });
       ctx.prisma.message.findMany.mockResolvedValue([]);
       ctx.prisma.message.update.mockResolvedValue({});

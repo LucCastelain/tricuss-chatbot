@@ -70,7 +70,7 @@
 
 ### project structure
 ```                                                                                                                                                                                                                               
-  tricuss-chatbot/backend/          # pnpm workspace + Turborepo root                                                                                                                                                               
+  tricuss-chatbot/                  # pnpm workspace + Turborepo root                                                                                                                                                               
   ├─ apps/                                                                                                                                                                                                                          
   │  └─ server/                     # NestJS API (Fastify, ESM)                                                                                                                                                                     
   │     ├─ prisma/                                                                                                                                                                                                                  
@@ -97,7 +97,7 @@ Example:
 NVIDIA_API_KEY="nvapi-xxxxxxxxxxx"
 ```
 
-After that, from `./backend`
+After that, from root:
 
 ```
 pnpm install
