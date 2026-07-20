@@ -1,0 +1,27 @@
+enum MessageStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum SentBy {
+  USER
+  AI
+}
+
+model Message {
+  id      Int           @id @default(autoincrement()) @map("message_id")
+  content String
+  status  MessageStatus @default(PENDING)
+  sentBy  SentBy        @map("sent_by")
+
+  errorCode    String? @map("error_code")
+  errorMessage String? @map("error_message")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  chat   Chat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  chatId Int  @map("chat_id")
+
+  @@map("messages")
+}

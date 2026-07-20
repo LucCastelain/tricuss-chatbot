@@ -1,0 +1,11 @@
+model Chat {
+  id    Int     @id @default(autoincrement()) @map("chat_id")
+  title String?
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+
+  messages Message[]
+
+  @@map("chats")
+}

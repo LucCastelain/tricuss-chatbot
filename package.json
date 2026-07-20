@@ -1,0 +1,66 @@
+{
+  "name": "llm-chat-backend",
+  "version": "0.0.1",
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/node": "^26.1.1",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "husky": "^8.0.0",
+    "lint-staged": "^13.2.2",
+    "prettier": "^3.3.3",
+    "syncpack": "^10.0.0",
+    "turbo": "^2.6.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx,jsx}": [
+      "pnpm eslint"
+    ],
+    "*.{json,md,html,js,jsx,ts,tsx}": [
+      "pnpm prettier --write"
+    ]
+  },
+  "packageManager": "pnpm@9.0.6",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "format": "turbo run format",
+    "lint": "turbo run lint",
+    "prepare": "husky install || true",
+    "start": "turbo run start",
+    "test": "turbo run test",
+    "prisma": "prisma dev --db-port 5432"
+  },
+  "syncpack": {
+    "dependencyTypes": [
+      "dev",
+      "overrides",
+      "peer",
+      "pnpmOverrides",
+      "prod",
+      "resolutions"
+    ]
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.28",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.28",
+    "@nestjs/microservices": "^11.1.28",
+    "@nestjs/platform-express": "^11.1.28",
+    "@nestjs/platform-fastify": "^11.1.28",
+    "@nestjs/swagger": "^11.4.6",
+    "@nestjs/terminus": "^11.1.1",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "pg": "^8.22.0",
+    "prisma": "^7.8.0"
+  }
+}

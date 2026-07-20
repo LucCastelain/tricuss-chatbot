@@ -1,0 +1,60 @@
+# Full local stack: PostgreSQL + the API.
+#   docker compose up --build
+# API:     http://localhost:3000/server
+# Swagger: http://localhost:3000/server/swagger
+#
+# Secrets (NVIDIA_API_KEY, etc.) are read from a ./.env file next to this file.
+# Copy .env.example to .env and fill it in before running.
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: niduab
+      POSTGRES_DB: server
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d server"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Uncomment to reach Postgres from the host (e.g. a DB GUI).
+    # ports:
+    #   - "5432:5432"
+
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Inside the compose network the DB host is the service name "db",
+      # NOT localhost.
+      DATABASE_URL: postgresql://postgres:niduab@db:5432/server?schema=public
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY}
+      NVIDIA_BASE_URL: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-meta/llama-3.1-8b-instruct}
+      API_LOG_LEVEL: ${API_LOG_LEVEL:-log}
+    ports:
+      - "3000:3000"
+    healthcheck:
+      # node:22 ships a global fetch(); the slim image has no curl/wget.
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/server/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  pgdata:

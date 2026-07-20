@@ -1,0 +1,52 @@
+{
+  "name": "server",
+  "version": "0.4.3",
+  "type": "module",
+  "dependencies": {
+    "@fastify/static": "^9.3.0",
+    "@nestjs/common": "^11.1.28",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.28",
+    "@nestjs/platform-fastify": "^11.1.28",
+    "@nestjs/swagger": "^11.4.6",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "fastify": "^5.10.0",
+    "pg": "^8.22.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.1.28",
+    "@swc/core": "^1.15.46",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^29.5.14",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-import-esm": "^1.2.1",
+    "jest": "^29.7.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "prettier": "^3.3.3",
+    "prisma": "^7.8.0",
+    "tsup": "8.3.5",
+    "typescript": "^5.6.3",
+    "unplugin-swc": "^1.5.9"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch --onSuccess \"pnpm run start\"",
+    "format": "prettier --write .",
+    "lint": "eslint --fix .",
+    "start": "node dist/index.js",
+    "test": "jest --coverage",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:dev-createonly": "prisma migrate dev --create-only",
+    "migrate:reset": "prisma migrate reset",
+    "prisma": "prisma generate"
+  }
+}
