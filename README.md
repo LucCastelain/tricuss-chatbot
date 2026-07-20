@@ -91,7 +91,7 @@
 
 ## Run the project
 ### Run locally
-In `./apps/server/` duplicate `.env.example` and rename it `.env`. Then put the api key you got from https://build.nvidia.com/meta/llama-3_1-8b-instruct.
+In `./apps/server/` duplicate `.env.template` and rename it `.env`. Then put the api key you got from https://build.nvidia.com/meta/llama-3_1-8b-instruct.
 Example:
 ```
 NVIDIA_API_KEY="nvapi-xxxxxxxxxxx"
@@ -111,7 +111,7 @@ pnpm dev
 ```
 
 ### Run on Docker
-First, duplicate `.env.example` into `.env` and put you the api key you got from https://build.nvidia.com/meta/llama-3_1-8b-instruct.
+First, duplicate `.env.template` into `.env` and put you the api key you got from https://build.nvidia.com/meta/llama-3_1-8b-instruct.
 Example:
 ```
 NVIDIA_API_KEY="nvapi-xxxxxxxxxxx"
